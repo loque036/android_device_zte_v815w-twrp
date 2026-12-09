@@ -6,6 +6,8 @@ set -e
 step(){ echo "##### [$(date '+%Y-%m-%d %H:%M:%S')] $*"; }
 cd /src
 export USE_CCACHE=1 CCACHE_DIR=/ccache
+step "patch twrp"
+python device/zte/v815w/tools/patch-twrp.py
 step "lunch omni_v815w-eng"
 source build/envsetup.sh >/dev/null
 lunch omni_v815w-eng
