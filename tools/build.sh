@@ -16,6 +16,8 @@ P="$OUT"
 rm -rf "$P/recovery/root" "$P/ramdisk-recovery.img"
 # toolbox's generated tools.h does not notice the patched command list (patch-twrp.py): rebuild it
 rm -rf "$P/obj/EXECUTABLES/toolbox_recovery_intermediates"
+# BoardConfig TW_* flags become -D defines; the 5.1 make does not notice changed flags: rebuild recovery
+rm -rf "$P/obj/EXECUTABLES/recovery_intermediates"
 step "build recovery ramdisk"
 make -j"${JOBS:-4}" recoveryimage
 step "trim + repack ramdisk (pigz -11, zopfli gzip)"

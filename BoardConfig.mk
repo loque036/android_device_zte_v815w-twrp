@@ -39,6 +39,8 @@ TARGET_RECOVERY_PIXEL_FORMAT := "RGBA_8888"
 TW_BRIGHTNESS_PATH := /sys/class/leds/lcd-backlight/brightness
 TW_MAX_BRIGHTNESS := 255
 TW_CUSTOM_BATTERY_PATH := /sys/class/power_supply/battery
+# thermal_zone0 is mtktswmt (WMT/Wi-Fi, reads 0); mtktscpu is zone 4
+TW_CUSTOM_CPU_TEMP_PATH := /sys/class/thermal/thermal_zone4/temp
 
 # Storage
 TW_NO_USB_STORAGE := true
