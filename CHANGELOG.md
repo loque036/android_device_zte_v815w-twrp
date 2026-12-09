@@ -11,9 +11,18 @@ Image 6203392 bytes, 88064 bytes free in the 6 MiB recovery partition.
 - `tools/build.sh` always rebuilds the recovery objects: the 5.1 make does not notice changed `TW_*` flags.
 
 Tested on the phone: flashed with SP Flash Tool Write Memory at 0x2F80000, started with
-`adb reboot recovery`; boots, CPU temperature is correct (about 34 °C).
+`adb reboot recovery`; boots, CPU temperature is correct (about 34 °C). Then, all from the TWRP command line
+(`twrp ...` over adb):
+- Backup of boot, cache and data (162 MB in 22 s) to internal storage.
+- Restore: a marker file written to /data after the backup is gone after restoring data; cache and data
+  are formatted with make_ext4fs and refilled, SELinux labels come back; boot is byte-identical afterwards.
+  Android boots normally on the restored /data; IMEI still valid, modem firmware loaded.
+- Wipe cache (make_ext4fs).
+- Installing a zip from internal storage and with `adb sideload` (a test zip with a shell update-binary
+  that writes a marker to /cache).
 
-Not tested yet: restore, installing zips, adb sideload, wipe/format.
+Not tested yet: restoring a backup made on another build, installing real ROM zips (none exist yet),
+wiping/formatting /data from the GUI.
 
 Known limits: same as build 6 without the CPU temperature (no ext4 Repair/Resize, no MTP, no adb backup
 to a PC, English only, clock wrong until set).
