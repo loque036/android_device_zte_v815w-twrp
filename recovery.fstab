@@ -1,0 +1,15 @@
+# ZTE Kis II Max (MT6572, dumchar layout). Block numbers from /proc/dumchar_info of the stock ROM:
+# protect_f p2, protect_s p3, android p4, cache p5, usrdata p6, fat p7. Raw partitions use MTK's dumchar
+# character devices (/dev/bootimg, /dev/recovery, /dev/logo, /dev/nvram, ...).
+/boot         emmc  /dev/bootimg                                  flags=display="Boot";backup=1;flashimg=1
+/recovery     emmc  /dev/recovery                                 flags=display="Recovery";backup=1;flashimg=1
+/uboot        emmc  /dev/uboot                                    flags=display="Bootloader (lk)";backup=1;flashimg=1
+/logo         emmc  /dev/logo                                     flags=display="Logo";backup=1;flashimg=1
+/nvram        emmc  /dev/nvram                                    flags=display="NVRAM (IMEI, calibration)";backup=1
+/system       ext4  /dev/block/mmcblk0p4
+/cache        ext4  /dev/block/mmcblk0p5
+/data         ext4  /dev/block/mmcblk0p6                          length=-16384
+/protect_f    ext4  /dev/block/mmcblk0p2                          flags=display="Protect_f (modem NV)";backup=1
+/protect_s    ext4  /dev/block/mmcblk0p3                          flags=display="Protect_s (modem NV)";backup=1
+/emmc         vfat  /dev/block/mmcblk0p7                          flags=display="Internal storage";storage;settingsstorage;wipeingui
+/external_sd  vfat  /dev/block/mmcblk1p1   /dev/block/mmcblk1     flags=display="MicroSD";storage;wipeingui;removable
