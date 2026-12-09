@@ -50,3 +50,9 @@ TW_NO_EXFAT := true
 TW_NO_EXFAT_FUSE := true
 TW_INCLUDE_CRYPTO := false
 TW_USE_TOOLBOX := true
+TW_EXCLUDE_NANO := true
+TW_EXCLUDE_BASH := true
+TW_EXCLUDE_TZDATA := true
+TW_EXCLUDE_ENCRYPTED_BACKUPS := true
+# no sgdisk: SD card partitioning is not needed
+BOARD_HAS_NO_REAL_SDCARD := true
