@@ -56,3 +56,5 @@ TW_EXCLUDE_TZDATA := true
 TW_EXCLUDE_ENCRYPTED_BACKUPS := true
 # no sgdisk: SD card partitioning is not needed
 BOARD_HAS_NO_REAL_SDCARD := true
+# no MTP: use adb push/pull
+TW_EXCLUDE_MTP := true

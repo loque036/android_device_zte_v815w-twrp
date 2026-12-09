@@ -8,6 +8,14 @@ PATCHES = [
      "if (sml != nullptr) {",
      "if (sml != NULL) {",
      "the recovery module is compiled without C++11 on the 5.1 build system: nullptr is undeclared"),
+    ("system/core/toolbox/Android.mk",
+     "    md5 \\\n    mkdir \\\n",
+     "    mkdir \\\n",
+     "size: md5 is the only toolbox command that needs libcrypto (1 MB, 527 KB gzipped)"),
+    ("system/core/toolbox/Android.mk",
+     "LOCAL_SHARED_LIBRARIES := \\\n    libcrypto \\\n    libcutils \\\n",
+     "LOCAL_SHARED_LIBRARIES := \\\n    libcutils \\\n",
+     "size: toolbox no longer needs libcrypto once md5 is gone"),
 ]
 
 

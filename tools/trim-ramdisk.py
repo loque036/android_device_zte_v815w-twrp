@@ -28,10 +28,33 @@ def rm(path, why, saved):
     return saved
 
 
+def needed_by_others(lib):
+    """True if any other file in the root still names lib (DT_NEEDED strings are plain text)"""
+    name = lib.encode()
+    for d, _, files in os.walk(root):
+        for f in files:
+            p = os.path.join(d, f)
+            if os.path.islink(p) or f == lib:
+                continue
+            with open(p, "rb") as fh:
+                if name in fh.read():
+                    return p
+    return None
+
+
 def main():
     saved = 0
     for path, why in REMOVE:
         saved = rm(path, why, saved)
+    user = needed_by_others("libcrypto.so")
+    if user:
+        print("kept    sbin/libcrypto.so: still needed by %s" % os.path.relpath(user, root))
+    else:
+        saved = rm("sbin/libcrypto.so", "nothing links it any more (toolbox md5 patched out)", saved)
+    mono = os.path.join(root, "twres", "fonts", "DroidSansMono.ttf")
+    if os.path.isfile(mono) and not os.path.islink(mono):
+        saved = rm("twres/fonts/DroidSansMono.ttf", "console font: use the theme's Roboto instead", saved)
+        os.symlink("RobotoCondensed-Regular.ttf", mono)
     lang = os.path.join(root, "twres", "languages")
     if os.path.isdir(lang):
         for f in sorted(os.listdir(lang)):
