@@ -5,7 +5,7 @@ MediaTek MT6572, 512 MB RAM) from the `twrp-5.1` minimal manifest, using the sto
 
 | | |
 |---|---|
-| Status | build 6 (2026-12-09) **flashed and booting** (release `twrp-5.1-20261209-build6`); build 7 (CPU temperature) built, not flashed yet |
+| Status | build 7 (2026-12-09) **flashed and booting** (release `twrp-5.1-20261209-build7`) |
 | Branch | twrp-5.1 (Omni minimal manifest) |
 | Kernel | stock ZTE B03 3.4.67 zImage (prebuilt) |
 | Recovery partition | 6 MiB (6291456 bytes) |

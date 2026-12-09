@@ -2,6 +2,22 @@
 
 Every TWRP build that boots on the phone (ZTE Kis II Max V815W), newest first.
 
+## 2026-12-09, build 7 (flashed to the recovery partition on 2026-12-09)
+
+Image 6203392 bytes, 88064 bytes free in the 6 MiB recovery partition.
+
+- CPU temperature shows: TWRP now reads `mtktscpu` (`/sys/class/thermal/thermal_zone4/temp`). Zone 0 on
+  this phone is `mtktswmt` (the Wi-Fi/WMT sensor) and reads 0, so builds up to 6 showed 0 °C.
+- `tools/build.sh` always rebuilds the recovery objects: the 5.1 make does not notice changed `TW_*` flags.
+
+Tested on the phone: flashed with SP Flash Tool Write Memory at 0x2F80000, started with
+`adb reboot recovery`; boots, CPU temperature is correct (about 34 °C).
+
+Not tested yet: restore, installing zips, adb sideload, wipe/format.
+
+Known limits: same as build 6 without the CPU temperature (no ext4 Repair/Resize, no MTP, no adb backup
+to a PC, English only, clock wrong until set).
+
 ## 2026-12-09, build 6 (flashed to the recovery partition on 2026-12-09)
 
 First release: TWRP 3.7.0_9 from the twrp-5.1 minimal manifest, stock 3.4.67 kernel.
@@ -19,7 +35,8 @@ Tested on the phone:
   `fastboot flash recovery` is refused ("partition 'recovery' not support flash"). Flashed with SP Flash
   Tool **Write Memory** at 0x2F80000 (image padded to 6 MiB), read back byte-identical.
 - Android still boots normally; `adb reboot recovery` starts TWRP.
-- Display (480x800, correct colors), battery level and charging, adb shell/push/pull.
+- Display (480x800, correct colors), touch, vibration, brightness, battery level and charging,
+  adb shell/push/pull.
 - /data, /cache, internal storage (/emmc, vfat) mount; /system mounts and shows the stock build.
 - MTK raw partitions (/dev/bootimg, /dev/recovery, /dev/uboot, /dev/logo, /dev/nvram) read at full size.
 - Backup of boot + recovery: the boot backup is byte-identical to the SP Flash Tool dump (SHA-256 and
