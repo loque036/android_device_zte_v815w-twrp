@@ -14,6 +14,8 @@ lunch omni_v815w-eng
 P="$OUT"
 # stale files in recovery/root would end up in the ramdisk
 rm -rf "$P/recovery/root" "$P/ramdisk-recovery.img"
+# toolbox's generated tools.h does not notice the patched command list (patch-twrp.py): rebuild it
+rm -rf "$P/obj/EXECUTABLES/toolbox_recovery_intermediates"
 step "build recovery ramdisk"
 make -j"${JOBS:-4}" recoveryimage
 step "trim + repack ramdisk (pigz -11, zopfli gzip)"
