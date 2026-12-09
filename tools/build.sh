@@ -6,14 +6,14 @@ set -e
 step(){ echo "##### [$(date '+%Y-%m-%d %H:%M:%S')] $*"; }
 cd /src
 export USE_CCACHE=1 CCACHE_DIR=/ccache
-P=out/target/product/v815w
 step "lunch omni_v815w-eng"
 source build/envsetup.sh >/dev/null
 lunch omni_v815w-eng
+P="$OUT"
 # stale files in recovery/root would end up in the ramdisk
 rm -rf "$P/recovery/root" "$P/ramdisk-recovery.img"
 step "build recovery ramdisk"
-make -j"${JOBS:-4}" "$P/ramdisk-recovery.img"
+make -j"${JOBS:-4}" recoveryimage
 step "pack"
 python device/zte/v815w/tools/pack-recovery.py device/zte/v815w/prebuilt/kernel "$P/ramdisk-recovery.img" "$P/twrp-v815w.img"
 sha256sum "$P/twrp-v815w.img"
