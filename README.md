@@ -5,7 +5,7 @@ MediaTek MT6572, 512 MB RAM) from the `twrp-5.1` minimal manifest, using the sto
 
 | | |
 |---|---|
-| Status | build 6 (2026-12-09) **fits** the 6 MiB partition (88 KB free); not booted yet |
+| Status | build 6 (2026-12-09) **flashed and booting** (release `twrp-5.1-20261209-build6`); build 7 (CPU temperature) built, not flashed yet |
 | Branch | twrp-5.1 (Omni minimal manifest) |
 | Kernel | stock ZTE B03 3.4.67 zImage (prebuilt) |
 | Recovery partition | 6 MiB (6291456 bytes) |
@@ -53,5 +53,10 @@ Result: `out/target/product/v815w/twrp-v815w.img`.
 ## Test
 
 `fastboot boot` does **not** work on this phone's lk: it accepts the image and stays in fastboot (also with
-the stock recovery). TWRP has to be flashed to the recovery partition. Keep a copy of the stock recovery
-partition to go back.
+the stock recovery). `fastboot flash recovery` is refused too ("partition 'recovery' not support flash"). Flash with SP Flash
+Tool: Advanced Mode (Ctrl+Alt+V), Window > Write Memory, region EMMC_USER, begin address **0x2F80000**,
+file = the image padded with zeros to 6 MiB (6291456 bytes). Phone off, battery in, plug USB without
+buttons. Then start Android and `adb reboot recovery`. Keep a copy of the stock recovery partition to go
+back (same way).
+
+Changes per build: [CHANGELOG.md](CHANGELOG.md).
