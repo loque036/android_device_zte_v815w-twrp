@@ -5,7 +5,7 @@ MediaTek MT6572, 512 MB RAM) from the `twrp-5.1` minimal manifest, using the sto
 
 | | |
 |---|---|
-| Status | not built yet |
+| Status | build 6 (2026-12-09) **fits** the 6 MiB partition (88 KB free); not booted yet |
 | Branch | twrp-5.1 (Omni minimal manifest) |
 | Kernel | stock ZTE B03 3.4.67 zImage (prebuilt) |
 | Recovery partition | 6 MiB (6291456 bytes) |
@@ -23,6 +23,22 @@ MediaTek MT6572, 512 MB RAM) from the `twrp-5.1` minimal manifest, using the sto
   internal storage (vfat) `p7`, protect_f/s `p2`/`p3`. Raw partitions use MTK's `/dev/bootimg`,
   `/dev/recovery`, `/dev/logo`, `/dev/nvram`, ...
 
+## What was removed to fit
+
+The ramdisk went from 5.35 MB to 2.75 MB (gzip):
+
+| Removed | How |
+|---|---|
+| bash, nano (+ ncurses, libssh, libssl) | `TW_EXCLUDE_BASH`, `TW_EXCLUDE_NANO` |
+| tzdata, encrypted backups, sgdisk, MTP | `TW_EXCLUDE_TZDATA`, `TW_EXCLUDE_ENCRYPTED_BACKUPS`, `BOARD_HAS_NO_REAL_SDCARD`, `TW_EXCLUDE_MTP` |
+| libcrypto (1 MB) | `tools/patch-twrp.py` drops `md5` from TWRP's toolbox, its only user |
+| non-English languages, healthd, DroidSansMono (-> Roboto) | `tools/trim-ramdisk.py` |
+| e2fsprogs (e2fsck, mke2fs, resize2fs, tune2fs + libs) | `tools/trim-ramdisk.py`: ext4 is formatted by TWRP's built-in make_ext4fs; **no ext4 Repair/Resize** |
+| adb backup (`bu`), TWRP app, fatlabel | `tools/trim-ramdisk.py` |
+
+The ramdisk is compressed with `pigz -11` (zopfli). `trim-ramdisk.py` only drops a library when nothing
+left in the ramdisk links it.
+
 ## Build
 
 ```
@@ -36,7 +52,6 @@ Result: `out/target/product/v815w/twrp-v815w.img`.
 
 ## Test
 
-```
-adb reboot bootloader
-fastboot boot twrp-v815w.img
-```
+`fastboot boot` does **not** work on this phone's lk: it accepts the image and stays in fastboot (also with
+the stock recovery). TWRP has to be flashed to the recovery partition. Keep a copy of the stock recovery
+partition to go back.
